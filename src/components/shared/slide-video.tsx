@@ -61,7 +61,8 @@ export function SlideVideo({ src, className, autoPlay = true }: Props) {
       className={className}
       controls
       playsInline
-      preload={autoPlay ? "auto" : "metadata"}
+      // Never preload: a video only costs egress once someone plays it.
+      preload="none"
       onPlay={handlePlay}
     />
   );

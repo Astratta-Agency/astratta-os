@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ImageOff } from "lucide-react";
+import { ImageOff, Play } from "lucide-react";
 
 import { isVideoUrl, thumbnailUrlFor } from "@/lib/storage";
 import { cn } from "@/lib/utils";
@@ -33,18 +33,17 @@ export function MediaThumb({ url, thumbnailUrl, alt = "", className }: Props) {
   const [failed, setFailed] = useState<string | null>(null);
 
   if (isVideo) {
-    // Videos have no thumbnail. preload="metadata" fetches only enough bytes
-    // to paint the first frame (#t=0.1 makes Safari show it), not the file.
+    // Videos have no thumbnail, and even preload="metadata" pulls a chunk of
+    // every file. Grids can show dozens of videos, so render a static tile;
+    // the full video only loads where it is actually played.
     return (
-      <video
-        key={url}
-        src={`${url}#t=0.1`}
-        aria-label={alt || undefined}
-        className={className}
-        muted
-        playsInline
-        preload="metadata"
-      />
+      <div
+        role="img"
+        aria-label={alt || "Video"}
+        className={cn("flex items-center justify-center bg-black/80 text-white", className)}
+      >
+        <Play className="h-1/3 max-h-6 w-1/3 max-w-6 fill-current" />
+      </div>
     );
   }
 

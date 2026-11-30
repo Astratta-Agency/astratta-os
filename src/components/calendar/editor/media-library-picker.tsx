@@ -103,7 +103,7 @@ export function MediaLibraryPicker({
                     )}
                   >
                     {isVideo ? (
-                      <video src={a.public_url} className="h-full w-full object-cover" muted />
+                      <MediaThumb url={a.public_url} alt={a.file_name} className="h-full w-full" />
                     ) : (
                       <MediaThumb
                         url={a.public_url}

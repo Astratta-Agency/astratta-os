@@ -129,6 +129,8 @@ export function ApprovalCard({ post, clientId, role, readonly, autoPlayFirst = f
                     <img
                       src={currentUrl}
                       alt=""
+                      loading="lazy"
+                      decoding="async"
                       className={cn(
                         "w-full",
                         frameAspect ? "h-full object-cover" : "max-h-[400px] object-contain",

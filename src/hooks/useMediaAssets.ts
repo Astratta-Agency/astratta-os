@@ -2,6 +2,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import {
   deleteAssetFromStorage,
+  maxSizeLabel,
   uploadAsset,
   type UploadResult,
 } from "@/lib/storage";
@@ -103,7 +104,7 @@ export function useUploadAsset() {
         const msg = result.message;
         throw new Error(
           err === "file_too_large"
-            ? "El archivo supera 50MB"
+            ? `El archivo supera ${maxSizeLabel(input.file.type)}`
             : err === "invalid_type"
               ? "Tipo de archivo no permitido"
               : msg || "Error al subir el archivo",

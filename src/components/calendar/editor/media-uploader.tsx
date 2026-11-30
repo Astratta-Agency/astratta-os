@@ -29,7 +29,7 @@ import {
 import { CSS } from "@dnd-kit/utilities";
 
 import { useUploadAsset, type MediaAssetRow } from "@/hooks/useMediaAssets";
-import { MAX_FILE_BYTES, ALLOWED_MIME } from "@/lib/storage";
+import { MAX_FILE_BYTES, ALLOWED_MIME, maxBytesFor, maxSizeLabel } from "@/lib/storage";
 import { cn } from "@/lib/utils";
 import { MediaThumb } from "@/components/shared/media-thumb";
 
@@ -79,8 +79,8 @@ export function MediaUploader({
       }
 
       for (const file of accepted) {
-        if (file.size > MAX_FILE_BYTES) {
-          toast.error(`${file.name}: supera 50MB`);
+        if (file.size > maxBytesFor(file.type)) {
+          toast.error(`${file.name}: supera ${maxSizeLabel(file.type)}`);
           continue;
         }
         if (!ALLOWED_MIME.has(file.type)) {
@@ -208,7 +208,7 @@ export function MediaUploader({
           o haz clic para seleccionar
         </Button>
         <p className="mt-1 text-[11px] text-muted-foreground">
-          JPG, PNG, WEBP, GIF, MP4, MOV · máx 50MB · hasta {MAX_ITEMS} archivos
+          JPG, PNG, WEBP, GIF · máx 50MB · MP4, MOV · máx 20MB · hasta {MAX_ITEMS} archivos
         </p>
       </div>
 

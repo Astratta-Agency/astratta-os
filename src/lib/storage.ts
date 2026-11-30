@@ -11,6 +11,22 @@ const THUMBNAIL_FOLDER = "thumbs";
 
 export const MAX_FILE_BYTES = 50 * 1024 * 1024;
 
+/**
+ * Videos are stored as uploaded (no browser-side compression), and every play
+ * counts against the CDN egress quota, so they get a tighter cap than images.
+ */
+export const MAX_VIDEO_BYTES = 20 * 1024 * 1024;
+
+/** Upload cap for a file of the given MIME type. */
+export function maxBytesFor(mimeType: string): number {
+  return mimeType.startsWith("video/") ? MAX_VIDEO_BYTES : MAX_FILE_BYTES;
+}
+
+/** User-facing "max N MB" for a file of the given MIME type. */
+export function maxSizeLabel(mimeType: string): string {
+  return `${Math.round(maxBytesFor(mimeType) / 1024 / 1024)}MB`;
+}
+
 export const ALLOWED_MIME = new Set<string>([
   "image/jpeg",
   "image/png",
@@ -170,7 +186,7 @@ export type UploadOptions = {
 export async function uploadAsset(opts: UploadOptions): Promise<UploadResult> {
   const { file, workspaceId, clientId, subfolder } = opts;
 
-  if (file.size > MAX_FILE_BYTES) {
+  if (file.size > maxBytesFor(file.type)) {
     return { ok: false, error: "file_too_large" };
   }
   if (!ALLOWED_MIME.has(file.type)) {
